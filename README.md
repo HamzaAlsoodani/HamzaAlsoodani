@@ -1,18 +1,22 @@
 <h1 align="center">Hamza Alsoodani</h1>
 
-<p align="center">DevOps Engineer | Platform Engineer | Cloud Engineer</p>
+<p align="center">Software Engineer | DevOps Engineer | Cloud Engineer</p>
 
 <p align="center">London, UK</p>
 
-I focus on AWS infrastructure defined in Terraform, secure CI/CD with GitHub Actions and OIDC, and container platforms on ECS Fargate and Kubernetes. My work centres on private networking, keyless authentication and automated delivery, with security scanning and health checks built into the pipeline.
+I build applications and the cloud infrastructure that runs them. On the software side, I'm building a Student Management Platform from scratch, with a REST API, a frontend and a DynamoDB database on AWS. On the infrastructure side, I focus on AWS defined in Terraform, secure CI/CD with GitHub Actions and OIDC, and container platforms on ECS Fargate and Kubernetes, with private networking, keyless authentication, and security scanning and health checks built into every pipeline.
 
-I hold a degree in Computer Science from Queen Mary University of London. I've delivered three production-style platforms, a multi-service URL shortener on ECS Fargate, a Gatus monitoring service on ECS Fargate, and a GitOps-driven deployment on EKS, all described below.
+I hold a degree in Computer Science from Queen Mary University of London. I write a design document before I build anything, and I've deployed three production-style platforms: a multi-service URL shortener on ECS Fargate, a Gatus monitoring service on ECS Fargate, and a GitOps-driven deployment on EKS. All of them are described below.
 
 ## Projects
 
+### Student Management Platform (in progress)
+
+A student management application I'm building from scratch, planned from a written design document. It has a REST API backed by DynamoDB and a frontend, and will be deployed on AWS.
+
 ### [URL Shortener on ECS Fargate](https://github.com/HamzaAlsoodani/ecs-url-shortener-project)
 
-A URL shortener with click analytics, running as three services on AWS ECS Fargate: a FastAPI service handling shortening and redirects, a Go worker processing click events from SQS, and a Go dashboard serving analytics. Eight Terraform modules, with remote state in a versioned, encrypted S3 bucket and native state locking.
+A URL shortener with click analytics, running as three services on AWS ECS Fargate: a FastAPI service handling shortening and redirects, a Go worker processing click events from SQS, and a Go dashboard serving analytics. I built the infrastructure as eight Terraform modules, with remote state in a versioned, encrypted S3 bucket and native state locking.
 
 - Redirects are decoupled from analytics through SQS, so a slow database write never delays a redirect. Failed messages retry and move to a dead-letter queue after five attempts.
 - Everything except the load balancer runs in private subnets with no internet route. VPC endpoints give tasks access to ECR, S3, CloudWatch Logs, SQS and Secrets Manager, so the stack runs without NAT gateways.
@@ -44,7 +48,9 @@ The same service on Kubernetes, running on AWS EKS. The cluster, VPC and node gr
 ## Tech stack
 
 <p align="center">
+  <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" title="Python" height="42" />
   <img src="https://api.iconify.design/fa6-brands/aws.svg?color=%23FF9900" alt="AWS" title="AWS" height="42" />
+  <img src="https://cdn.simpleicons.org/amazondynamodb/4053D6" alt="DynamoDB" title="DynamoDB" height="42" />
   <img src="https://cdn.simpleicons.org/terraform/7B42BC" alt="Terraform" title="Terraform" height="42" />
   <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" title="Docker" height="42" />
   <img src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="Kubernetes" title="Kubernetes" height="42" />
@@ -58,9 +64,6 @@ The same service on Kubernetes, running on AWS EKS. The cluster, VPC and node gr
   <img src="https://cdn.simpleicons.org/redis/FF4438" alt="Redis" title="Redis" height="42" />
   <img src="https://cdn.simpleicons.org/linux/FCC624" alt="Linux" title="Linux" height="42" />
   <img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="Bash" title="Bash" height="42" />
-  <img src="https://cdn.simpleicons.org/go/00ADD8" alt="Go" title="Go" height="42" />
-  <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" title="Python" height="42" />
-  <img src="https://cdn.simpleicons.org/fastapi/009688" alt="FastAPI" title="FastAPI" height="42" />
   <img src="https://cdn.simpleicons.org/git/F05032" alt="Git" title="Git" height="42" />
 </p>
 
